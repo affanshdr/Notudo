@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broker Summary</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #f5f5f5; padding: 20px; }
+
+        .sc-cdfa6005-0 {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .header-row p {
+            font-weight: bold;
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* Date picker row */
+        .date-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .ant-picker {
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            min-width: 140px;
+        }
+        .ant-picker input {
+            border: none;
+            outline: none;
+            font-size: 13px;
+            color: #333;
+            width: 100%;
+            background: transparent;
+        }
+        .ant-picker svg { flex-shrink: 0; }
+
+        .arrow-icon { color: #969696; opacity: 0.6; }
+
+        /* Dropdown filters */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .ant-select {
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            padding: 4px 28px 4px 8px;
+            font-size: 13px;
+            color: #333;
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+            min-width: 100px;
+        }
+
+        /* Table */
+        .ant-table-wrapper { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        thead th {
+            background: #fafafa;
+            text-align: center;
+            padding: 6px 4px;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap;
+        }
+        tbody td {
+            text-align: center;
+            padding: 5px 4px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #333;
+        }
+        tbody tr:hover { background: #fafafa; }
+
+        /* Broker type colors */
+        .type-foreign { color: #1890ff; font-weight: bold; }
+        .type-local   { color: #333;    font-weight: bold; }
+        .type-bumn    { color: #fa8c16; font-weight: bold; }
+
+        /* Up/Down colors */
+        .type-up   { color: #00ab6b; }
+        .type-down { color: #e04040; }
+    </style>
+</head>
+<body>
+
+<div class="sc-cdfa6005-0">
+
+    <!-- Header -->
+    <div class="header-row">
+        <p>Broker Summary</p>
+    </div>
+
+    <!-- Date Pickers -->
+    <div class="date-row">
+        <div class="ant-picker">
+            <input type="text" value="Mar 01, 2026" readonly>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.062 6.269H13.945" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.696 1.333V3.527" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.31 1.333V3.527" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.11 2.397H10.89H12.167C13.271 2.397 14.167 3.292 14.167 4.397V12.73C14.167 13.835 13.271 14.73 12.167 14.73H3.833C2.729 14.73 1.833 13.835 1.833 12.73V4.397C1.833 3.292 2.729 2.397 3.833 2.397H5.11Z" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <span class="arrow-icon">→</span>
+
+        <div class="ant-picker">
+            <input type="text" value="Mar 03, 2026" readonly>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.062 6.269H13.945" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.696 1.333V3.527" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.31 1.333V3.527" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.11 2.397H10.89H12.167C13.271 2.397 14.167 3.292 14.167 4.397V12.73C14.167 13.835 13.271 14.73 12.167 14.73H3.833C2.729 14.73 1.833 13.835 1.833 12.73V4.397C1.833 3.292 2.729 2.397 3.833 2.397H5.11Z" stroke="#00AB6B" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Filter Dropdowns -->
+    <div class="filter-row">
+        <div class="ant-select">All Investor ▾</div>
+        <div class="ant-select">Regular ▾</div>
+        <div class="ant-select">Net ▾</div>
+    </div>
+
+    <!-- Table -->
+    <div class="ant-table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>BY</th>
+                    <th>B.val ↓</th>
+                    <th>B.lot</th>
+                    <th>B.avg</th>
+                    <th>SL</th>
+                    <th>S.val ↓</th>
+                    <th>S.lot</th>
+                    <th>S.avg</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="type-foreign">KZ</td><td class="type-up">137B</td><td class="type-up">193.7K</td><td class="type-up">7,071</td>
+                    <td class="type-foreign">YU</td><td class="type-down">146.1B</td><td class="type-down">206.5K</td><td class="type-down">7,071</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">CP</td><td class="type-up">69.7B</td><td class="type-up">98.4K</td><td class="type-up">7,084</td>
+                    <td class="type-foreign">AK</td><td class="type-down">138.5B</td><td class="type-down">196.2K</td><td class="type-down">7,064</td>
+                </tr>
+                <tr>
+                    <td class="type-local">XL</td><td class="type-up">36.6B</td><td class="type-up">51.8K</td><td class="type-up">7,068</td>
+                    <td class="type-local">MG</td><td class="type-down">44.1B</td><td class="type-down">62K</td><td class="type-down">7,094</td>
+                </tr>
+                <tr>
+                    <td class="type-local">PD</td><td class="type-up">25B</td><td class="type-up">35.4K</td><td class="type-up">7,070</td>
+                    <td class="type-local">BB</td><td class="type-down">28B</td><td class="type-down">39.6K</td><td class="type-down">7,085</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">BK</td><td class="type-up">24.3B</td><td class="type-up">33.4K</td><td class="type-up">7,076</td>
+                    <td class="type-local">IF</td><td class="type-down">26.3B</td><td class="type-down">37K</td><td class="type-down">7,100</td>
+                </tr>
+                <tr>
+                    <td class="type-bumn">NI</td><td class="type-up">22.3B</td><td class="type-up">31.5K</td><td class="type-up">7,075</td>
+                    <td class="type-foreign">ZP</td><td class="type-down">17.2B</td><td class="type-down">24.4K</td><td class="type-down">7,067</td>
+                </tr>
+                <tr>
+                    <td class="type-local">LG</td><td class="type-up">17.6B</td><td class="type-up">24.8K</td><td class="type-up">7,087</td>
+                    <td class="type-local">MI</td><td class="type-down">16.9B</td><td class="type-down">23.9K</td><td class="type-down">7,075</td>
+                </tr>
+                <tr>
+                    <td class="type-bumn">OD</td><td class="type-up">15.2B</td><td class="type-up">21.5K</td><td class="type-up">7,064</td>
+                    <td class="type-foreign">KK</td><td class="type-down">12.2B</td><td class="type-down">17.3K</td><td class="type-down">7,077</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">RX</td><td class="type-up">15B</td><td class="type-up">21.2K</td><td class="type-up">7,082</td>
+                    <td class="type-local">YJ</td><td class="type-down">7.1B</td><td class="type-down">10.1K</td><td class="type-down">7,069</td>
+                </tr>
+                <tr>
+                    <td class="type-local">GR</td><td class="type-up">11.4B</td><td class="type-up">16.1K</td><td class="type-up">7,075</td>
+                    <td class="type-bumn">CC</td><td class="type-down">5.8B</td><td class="type-down">7.9K</td><td class="type-down">7,077</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">BQ</td><td class="type-up">10.6B</td><td class="type-up">15K</td><td class="type-up">7,056</td>
+                    <td class="type-local">HP</td><td class="type-down">5.3B</td><td class="type-down">7.5K</td><td class="type-down">7,061</td>
+                </tr>
+                <tr>
+                    <td class="type-local">OK</td><td class="type-up">10.3B</td><td class="type-up">14.6K</td><td class="type-up">7,075</td>
+                    <td class="type-local">XC</td><td class="type-down">3.1B</td><td class="type-down">4.3K</td><td class="type-down">7,076</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">YP</td><td class="type-up">6.7B</td><td class="type-up">9.5K</td><td class="type-up">7,062</td>
+                    <td class="type-local">DH</td><td class="type-down">2.8B</td><td class="type-down">3.9K</td><td class="type-down">7,077</td>
+                </tr>
+                <tr>
+                    <td class="type-local">SQ</td><td class="type-up">6.7B</td><td class="type-up">9.6K</td><td class="type-up">7,054</td>
+                    <td class="type-foreign">AI</td><td class="type-down">2B</td><td class="type-down">2.8K</td><td class="type-down">7,077</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">XA</td><td class="type-up">5.8B</td><td class="type-up">8.2K</td><td class="type-up">7,062</td>
+                    <td class="type-local">YB</td><td class="type-down">1.7B</td><td class="type-down">2.5K</td><td class="type-down">7,065</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">TP</td><td class="type-up">5.3B</td><td class="type-up">7.5K</td><td class="type-up">7,061</td>
+                    <td class="type-foreign">LS</td><td class="type-down">743M</td><td class="type-down">1K</td><td class="type-down">7,072</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">DR</td><td class="type-up">4.7B</td><td class="type-up">6.7K</td><td class="type-up">7,048</td>
+                    <td class="type-local">ES</td><td class="type-down">622.4M</td><td class="type-down">880</td><td class="type-down">7,073</td>
+                </tr>
+                <tr>
+                    <td class="type-local">SS</td><td class="type-up">4.3B</td><td class="type-up">6.1K</td><td class="type-up">7,033</td>
+                    <td class="type-local">PP</td><td class="type-down">405.3M</td><td class="type-down">576</td><td class="type-down">7,036</td>
+                </tr>
+                <tr>
+                    <td class="type-local">AZ</td><td class="type-up">4.2B</td><td class="type-up">5.9K</td><td class="type-up">7,066</td>
+                    <td class="type-local">IU</td><td class="type-down">281.3M</td><td class="type-down">399</td><td class="type-down">7,050</td>
+                </tr>
+                <tr>
+                    <td class="type-local">EP</td><td class="type-up">4B</td><td class="type-up">5.7K</td><td class="type-up">7,077</td>
+                    <td class="type-local">AO</td><td class="type-down">132.9M</td><td class="type-down">176</td><td class="type-down">7,072</td>
+                </tr>
+                <tr>
+                    <td class="type-bumn">DX</td><td class="type-up">3.9B</td><td class="type-up">5.4K</td><td class="type-up">7,098</td>
+                    <td class="type-local">IN</td><td class="type-down">52.4M</td><td class="type-down">74</td><td class="type-down">7,075</td>
+                </tr>
+                <tr>
+                    <td class="type-local">AT</td><td class="type-up">3.6B</td><td class="type-up">5.1K</td><td class="type-up">7,051</td>
+                    <td class="type-local">DD</td><td class="type-down">49.9M</td><td class="type-down">70</td><td class="type-down">7,100</td>
+                </tr>
+                <tr>
+                    <td class="type-local">BR</td><td class="type-up">2.7B</td><td class="type-up">3.9K</td><td class="type-up">7,058</td>
+                    <td class="type-local">IT</td><td class="type-down">42.6M</td><td class="type-down">60</td><td class="type-down">7,080</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">DP</td><td class="type-up">2B</td><td class="type-up">2.8K</td><td class="type-up">7,075</td>
+                    <td class="type-local">SA</td><td class="type-down">35.8M</td><td class="type-down">50</td><td class="type-down">7,074</td>
+                </tr>
+                <tr>
+                    <td class="type-foreign">FS</td><td class="type-up">1.9B</td><td class="type-up">2.7K</td><td class="type-up">7,075</td>
+                    <td class="type-foreign">AH</td><td class="type-down">35.8M</td><td class="type-down">0</td><td class="type-down">7,084</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
